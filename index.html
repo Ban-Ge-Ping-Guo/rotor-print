@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Rotor Print · 旋光印坊</title></head>
+<body><main>
+<header><div><span class="kicker">Rotor print / Optical workshop</span><h1>转动一场雨</h1></div>
+<p class="sub">四张画面交错印在同一张纸上，轻转透明遮片就能换帧。外圈多出的两道光栅，还能告诉你转向。</p></header>
+<div class="grid">
+<section class="card stack preview">
+<div class="row"><nav><button id="composite">叠放</button><button id="base">底图</button><button id="mask">遮片</button><button id="source">原帧</button></nav><output id="phase"></output></div>
+<canvas id="wheel" width="1440" height="1440" aria-label="转动遮片的光学合成预览"></canvas>
+<div class="row"><button id="prev">上一槽</button><button id="play">慢转</button><button id="next">下一槽</button><output id="degrees"></output></div>
+<input type="range" id="rotation" min="0" max="400" step="1" value="0" aria-label="遮片角度，调节一个周期">
+</section>
+<aside class="stack">
+<section class="card stack">
+<div class="row"><h2>画面来源</h2><button id="demo">恢复雨景</button></div>
+<div id="thumbs"></div>
+<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<button id="load">选择一张照片或四张分镜</button>
+<p class="sub status" id="status" role="status">单张照片叠加雨滴，四张按文件名自然排序。均在本地居中裁成正方形。</p>
+</section>
+<section class="card stack">
+<div class="row"><h2>印刷参数</h2><select id="dpi" aria-label="打印机分辨率"><option value="300">300 dpi</option><option selected value="600">600 dpi</option><option value="1200">1200 dpi</option></select></div>
+<label><span class="row">遮片直径 <output id="diameterValue"></output></span><input id="diameter" type="range" min="100" max="180" value="160" step="5"></label>
+<label><span class="row">整圈周期数 <output id="cyclesValue"></output></span><input id="cycles" type="range" min="12" max="60" value="30"></label>
+<label><span class="row">单槽开口比例 <output id="fillValue"></output></span><input id="fill" type="range" min="45" max="95" value="80"></label>
+<label><span class="row">模拟偏心 · 仅预览 <output id="offsetValue"></output></span><input id="offset" type="range" min="0" max="2" step=".05" value="0"></label>
+<p class="sub" id="warning"></p>
+</section>
+</aside></div>
+<section class="card row export">
+<div><h2>印成一对 A4</h2><p class="sub">参数相同的两张 SVG，原尺寸 100% 打印。</p></div>
+<div class="actions"><button class="primary" id="printBase">底图 · 白纸</button><button id="printMask">遮片 · 透明胶片</button></div>
+</section>
+<section class="card decode">
+<div><h2>外圈读码</h2><span class="sub">正右侧观察，透光为 1</span></div>
+<div id="codes"></div><p class="sub" id="track"></p>
+</section>
+<details><summary>怎样制作，如何理解内圈误差？</summary>
+<p>选好参数后分别保存两份 SVG。用支持 SVG 的排版工具以 A4 实际大小打印，检查两份 50 mm 标尺。底图用白纸，遮片用适配打印机的透明片，白色区域应留透明。沿外圈裁遮片，重合两张中心十字，轻转一槽。</p>
+<p>遮片的开口越窄，越不易串帧，亮度也越低。内圈开口小于约三个标称打印点的区域留作静态中心。模拟偏心向右平移遮片，提示值为整圈最坏角度下的几何估算。外圈内轨 A 和外轨 B 相差四分之一周期，理想居中时顺时针依次读到 00、01、11、10。</p>
+</details>
+</main>
+<script src="geometry.js"></script><script src="frames.js"></script><script src="print.js"></script><script src="app.js"></script></body></html>
