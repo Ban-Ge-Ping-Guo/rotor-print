@@ -1,5 +1,7 @@
 # Rotor Print
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Switch the mask to counterclockwise rotation and inspect the phase order. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 Turn a photo into a four-phase radial animation. The transparent mask also carries a two-track quadrature pattern, making this a printable optical encoder demonstration for an exhibit, art card or classroom.
 
 ![rotor-print in the browser](docs/preview.jpg)
